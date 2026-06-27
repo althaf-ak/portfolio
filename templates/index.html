@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>K. Althaf Ahmed | AI & Data Science Engineer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ARC REACTOR CURSOR -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- JARVIS BOOT SEQUENCE -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="boot-content">
+      <div class="arc-reactor-boot">
+        <div class="arc-outer"></div>
+        <div class="arc-middle"></div>
+        <div class="arc-inner"></div>
+        <div class="arc-core"></div>
+      </div>
+      <div class="boot-text">
+        <p class="boot-line" style="--d:0.2s">JARVIS SYSTEM ONLINE</p>
+        <p class="boot-line" style="--d:0.6s">INITIALIZING NEURAL CORE...</p>
+        <p class="boot-line" style="--d:1.0s">LOADING ALTHAF.AI INTERFACE...</p>
+        <p class="boot-line" style="--d:1.4s">ACCESS GRANTED ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING PARTICLES -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- HUD OVERLAY LINES -->
+  <div class="hud-corner top-left"></div>
+  <div class="hud-corner top-right"></div>
+  <div class="hud-corner bot-left"></div>
+  <div class="hud-corner bot-right"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-brand">
+      <div class="arc-mini"></div>
+      <span class="brand-text">ALTHAF<span class="brand-dot">.AI</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link" data-label="00">HOME</a></li>
+      <li><a href="#about" class="nav-link" data-label="01">ABOUT</a></li>
+      <li><a href="#skills" class="nav-link" data-label="02">SKILLS</a></li>
+      <li><a href="#projects" class="nav-link" data-label="03">PROJECTS</a></li>
+      <li><a href="#experience" class="nav-link" data-label="04">EXPERIENCE</a></li>
+      <li><a href="#contact" class="nav-link" data-label="05">CONTACT</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">SYSTEMS NOMINAL</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">CLASSIFIED: AI ENGINEER</span>
+        </div>
+        <h1 class="hero-name">
+          <span class="name-first">K. ALTHAF</span>
+          <span class="name-last">AHMED</span>
+        </h1>
+        <div class="hero-title-wrap">
+          <div class="title-scanner"></div>
+          <p class="hero-subtitle">ARTIFICIAL INTELLIGENCE &amp; DATA SCIENCE ENGINEER</p>
+        </div>
+        <p class="hero-tagline">
+          "I build systems that don't just compute — they <em>think</em>."
+        </p>
+        <div class="hero-stats">
+          <div class="stat-block">
+            <span class="stat-num" data-target="8.17">0</span>
+            <span class="stat-label">CGPA</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-num" data-target="2">0</span>
+            <span class="stat-label">INTERNSHIPS</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-num" data-target="2">0</span>
+            <span class="stat-label">PROJECTS</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-num" data-target="3">0</span>
+            <span class="stat-label">CERTS</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">
+            <span class="btn-inner">VIEW PROJECTS</span>
+            <span class="btn-glow"></span>
+          </a>
+          <a href="#contact" class="btn-secondary">CONTACT ME</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="photo-frame">
+          <div class="frame-ring r1"></div>
+          <div class="frame-ring r2"></div>
+          <div class="frame-ring r3"></div>
+          <div class="photo-container">
+            <img src="{{ url_for('static', filename='images/photo.jpg') }}" alt="K Althaf Ahmed" class="profile-photo" onerror="this.style.display='none'; document.querySelector('.photo-placeholder').style.display='flex'"/>
+            <div class="photo-placeholder">
+              <i class="fas fa-user-astronaut"></i>
+              <span>ADD PHOTO</span>
+              <small>Place photo.jpg in static/images/</small>
+            </div>
+          </div>
+          <div class="frame-hud">
+            <span class="hud-tag tl">ID: KAA-001</span>
+            <span class="hud-tag tr">AI/DS</span>
+            <span class="hud-tag bl">CHENNAI</span>
+            <span class="hud-tag br">ONLINE</span>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">ABOUT <span class="accent">ME</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="about-para">Motivated <span class="highlight">Artificial Intelligence and Data Science</span> undergraduate with strong foundations in Python programming, Machine Learning, and Embedded Systems.</p>
+        <p class="about-para">Experienced in developing <span class="highlight">real-time sensor-based systems</span> and performing data analysis using modern tools. Passionate about building intelligent, practical, and impactful technology solutions.</p>
+        <p class="about-para">Like a certain genius in a suit — I don't just follow the blueprint. <span class="highlight">I write it.</span></p>
+        <div class="about-tags">
+          <span class="tag">🧠 Machine Learning</span>
+          <span class="tag">🔌 Embedded Systems</span>
+          <span class="tag">📊 Data Analysis</span>
+          <span class="tag">🎩 Magician</span>
+          <span class="tag">🎤 Stand-up Comedy</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="card-inner">
+          <div class="card-label">SYSTEM PROFILE</div>
+          <div class="profile-row"><span class="pr-key">NAME</span><span class="pr-val">K. Althaf Ahmed</span></div>
+          <div class="profile-row"><span class="pr-key">ROLE</span><span class="pr-val">AI &amp; DS Engineer</span></div>
+          <div class="profile-row"><span class="pr-key">INSTITUTE</span><span class="pr-val">DACE (2023–2027)</span></div>
+          <div class="profile-row"><span class="pr-key">CGPA</span><span class="pr-val accent">8.17</span></div>
+          <div class="profile-row"><span class="pr-key">LOCATION</span><span class="pr-val">Chennai, TN</span></div>
+          <div class="profile-row"><span class="pr-key">LANGUAGES</span><span class="pr-val">Tamil · English</span></div>
+          <div class="profile-row"><span class="pr-key">STATUS</span><span class="pr-val online">● AVAILABLE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section section-dark" id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">TECH <span class="accent">ARSENAL</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fab fa-python"></i></div>
+        <h3 class="skill-name">PYTHON</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="88">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <p class="skill-desc">Core programming language for AI/ML pipelines</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-brain"></i></div>
+        <h3 class="skill-name">MACHINE LEARNING</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="80">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <p class="skill-desc">Regression, Classification, Model Evaluation</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-chart-bar"></i></div>
+        <h3 class="skill-name">DATA ANALYSIS</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="82">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">82%</span>
+        </div>
+        <p class="skill-desc">NumPy · Pandas · Matplotlib · EDA</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-microchip"></i></div>
+        <h3 class="skill-name">EMBEDDED SYSTEMS</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="75">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">75%</span>
+        </div>
+        <p class="skill-desc">IoT · Sensor Integration · Microcontrollers</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-cloud"></i></div>
+        <h3 class="skill-name">CLOUD & TOOLS</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="70">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">70%</span>
+        </div>
+        <p class="skill-desc">Google Cloud · Jupyter · Google Colab</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon"><i class="fas fa-project-diagram"></i></div>
+        <h3 class="skill-name">PROBLEM SOLVING</h3>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar" data-pct="90">
+            <div class="skill-fill"></div>
+          </div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <p class="skill-desc">Analytical thinking · Team collaboration</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">STARK <span class="accent">PROJECTS</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-glow"></div>
+        <div class="project-num">MARK I</div>
+        <div class="project-icon"><i class="fas fa-wave-square"></i></div>
+        <h3 class="project-title">OBSTACLE DETECTION SYSTEM</h3>
+        <p class="project-sub">Ultrasonic Sensor · Microcontroller · Embedded C</p>
+        <ul class="project-points">
+          <li>Real-time obstacle detection using ultrasonic sensors</li>
+          <li>Distance measurement logic with proximity alerts</li>
+          <li>Hardware circuit design &amp; multi-condition testing</li>
+          <li>Hands-on IoT and sensor integration experience</li>
+        </ul>
+        <div class="project-tags">
+          <span>IoT</span><span>Embedded</span><span>Hardware</span>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <div class="project-glow"></div>
+        <div class="project-badge">FEATURED</div>
+        <div class="project-num">MARK II</div>
+        <div class="project-icon"><i class="fas fa-car"></i></div>
+        <h3 class="project-title">CAR PRICE PREDICTION</h3>
+        <p class="project-sub">Machine Learning · Linear Regression · Python</p>
+        <ul class="project-points">
+          <li>ML model to estimate vehicle prices with high accuracy</li>
+          <li>Feature engineering on brand, year, fuel type &amp; mileage</li>
+          <li>Data preprocessing &amp; exploratory analysis</li>
+          <li>Model optimization for performance improvement</li>
+        </ul>
+        <div class="project-tags">
+          <span>Python</span><span>ML</span><span>Pandas</span><span>Regression</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & CERTS -->
+  <section class="section section-dark" id="experience">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">FIELD <span class="accent">RECORD</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="exp-certs-grid">
+      <div>
+        <h3 class="sub-heading">EXPERIENCE</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-date">Jun 2025 – Jul 2025</span>
+              <h4 class="tl-title">Obstacle Detection System Intern</h4>
+              <p class="tl-company">APPROTECH</p>
+              <p class="tl-desc">Developed real-time obstacle detection using ultrasonic sensors. Implemented distance measurement logic and tested hardware circuits under various conditions.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <span class="tl-date">Jan 2025 (1 week)</span>
+              <h4 class="tl-title">Data Science & Data Analyst Intern</h4>
+              <p class="tl-company">NSIC – Technical Service Center, Chennai</p>
+              <p class="tl-desc">Trained in data analytics and visualization. Built understanding of the role of data in solving real-world problems.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub-heading">CERTIFICATIONS</h3>
+        <div class="cert-list">
+          <div class="cert-card">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-info">
+              <h4>The Joy of Computing Using Python</h4>
+              <span>NPTEL</span>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+            <div class="cert-info">
+              <h4>Data Science for Engineers</h4>
+              <span>NPTEL</span>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-icon"><i class="fab fa-google"></i></div>
+            <div class="cert-info">
+              <h4>Google Cloud Computing Foundations</h4>
+              <span>Google</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading" style="margin-top:2.5rem">EXTRA-CURRICULAR</h3>
+        <div class="extras-grid">
+          <div class="extra-item">
+            <span class="extra-icon">🎩</span>
+            <span>Magician – Stage Presence &amp; Audience Engagement</span>
+          </div>
+          <div class="extra-item">
+            <span class="extra-icon">🎤</span>
+            <span>Stand-up Comedy – Prize Winner</span>
+          </div>
+          <div class="extra-item">
+            <span class="extra-icon">⚡</span>
+            <span>Active in Technical &amp; Cultural Events</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">OPEN <span class="accent">CHANNEL</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-wrap">
+      <p class="contact-intro">Ready to collaborate? Drop a message — JARVIS will relay it.</p>
+      <div class="contact-links">
+        <a href="mailto:althafhamed16302004@gmail.com" class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <span class="cc-label">EMAIL</span>
+            <span class="cc-val">althafhamed16302004@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+918148341630" class="contact-card">
+          <i class="fas fa-phone"></i>
+          <div>
+            <span class="cc-label">PHONE</span>
+            <span class="cc-val">+91 8148341630</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-card">
+          <i class="fab fa-linkedin"></i>
+          <div>
+            <span class="cc-label">LINKEDIN</span>
+            <span class="cc-val">Connect with me</span>
+          </div>
+        </a>
+        <a href="https://github.com" target="_blank" class="contact-card">
+          <i class="fab fa-github"></i>
+          <div>
+            <span class="cc-label">GITHUB</span>
+            <span class="cc-val">View my repos</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="arc-mini footer-arc"></div>
+    <p>DESIGNED &amp; ENGINEERED BY <span class="accent">K. ALTHAF AHMED</span></p>
+    <p class="footer-sub">// JARVIS INTERFACE v1.0 — SYSTEMS ONLINE //</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
